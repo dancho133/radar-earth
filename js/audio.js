@@ -90,9 +90,12 @@ class RadarAudioController {
 
 export const sound = new RadarAudioController();
 
-
 if (typeof window !== 'undefined') {
-  const unlockAudio = () => { if (typeof sound !== 'undefined' && sound.ensureContext) sound.ensureContext(); };
-  window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-  window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
+  const unlockRadarAudio = () => {
+    sound.ensureContext();
+    window.removeEventListener('pointerdown', unlockRadarAudio);
+    window.removeEventListener('keydown', unlockRadarAudio);
+  };
+  window.addEventListener('pointerdown', unlockRadarAudio, { passive: true });
+  window.addEventListener('keydown', unlockRadarAudio, { passive: true });
 }

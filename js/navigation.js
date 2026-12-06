@@ -4,7 +4,7 @@
  */
 
 import { TOPICS, getTopic } from './topics.js';
-import { CONTENT_DB, CURATED_SOURCES, getItemsForTopic, getItemById } from './content-db.js';
+import { getItemsForTopic, getItemById, getAllItems, SOURCES_DIRECTORY } from './content-db.js';
 import { runAntigravityAnalysis } from './ai-analyzer.js';
 import { sound } from './audio.js';
 
@@ -288,171 +288,198 @@ export class RadarNavigation {
     const feedContainer = document.getElementById('dialog-feed-container');
     if (!feedContainer) return;
 
-    const state = {
-      view: topicId || 'all',
-      status: 'ALL',
-      query: ''
-    };
+    // Ensure ALL SIGNALS and SOURCES (30) quick-tabs exist in dialog-topic-buttons
+    const btnWrap = document.getElementById('dialog-topic-buttons');
+    if (btnWrap && !btnWrap.querySelector('[data-topic-id="__all__"]')) {
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'dialog-topic-btn';
+      allBtn.dataset.topicId = '__all__';
+      allBtn.textContent = `All (${getAllItems().length})`;
+      allBtn.addEventListener('click', () => this.renderSpreadsheetMode('__all__'));
+      btnWrap.prepend(allBtn);
 
-    const sectorLabels = {
-      all: 'All Sectors',
-      news: 'News',
-      'ai-tech': 'AI & Tech',
-      startups: 'Startups',
-      research: 'Research',
-      opportunities: 'Opportunities',
-      college: 'College',
-      kazakhstan: 'Kazakhstan',
-      sources: `Sources (${CURATED_SOURCES.length})`
-    };
+      const srcBtn = document.createElement('button');
+      srcBtn.type = 'button';
+      srcBtn.className = 'dialog-topic-btn';
+      srcBtn.dataset.topicId = '__sources__';
+      srcBtn.textContent = `Sources (${SOURCES_DIRECTORY.length})`;
+      srcBtn.addEventListener('click', () => this.renderSpreadsheetMode('__sources__'));
+      btnWrap.append(srcBtn);
+    }
 
-    const renderTable = () => {
-      const q = state.query.trim().toLowerCase();
-      let rowsHtml = '';
-      let count = 0;
+    this.renderSpreadsheetMode(topicId);
+  }
 
-      if (state.view === 'sources') {
-        const filtered = CURATED_SOURCES.filter((s) =>
-          !q || `${s.name} ${s.sector} ${s.type} ${s.region}`.toLowerCase().includes(q)
+  renderSpreadsheetMode(modeId) {
+    const feedContainer = document.getElementById('dialog-feed-container');
+    if (!feedContainer) return;
+
+    // Highlight active tab
+    document.querySelectorAll('#dialog-topic-buttons .dialog-topic-btn').forEach((b) => {
+      const active = b.dataset.topicId === modeId;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (modeId === '__all__') {
+      const t = document.getElementById('dialog-topic-title');
+      const tg = document.getElementById('dialog-topic-tagline');
+      if (t) t.textContent = 'All Planetary Signals';
+      if (tg) tg.textContent = 'Full-screen anti-noise intelligence sheet across all 7 sectors';
+    } else if (modeId === '__sources__') {
+      const t = document.getElementById('dialog-topic-title');
+      const tg = document.getElementById('dialog-topic-tagline');
+      if (t) t.textContent = 'Verified Source Registry';
+      if (tg) tg.textContent = '30 live RSS, JSON API, and Exa-monitored primary sources';
+    }
+
+    // Build toolbar right above feedContainer once
+    const section = feedContainer.parentElement;
+    let toolbar = section ? section.querySelector('.radar-sheet-toolbar') : null;
+    if (section && !toolbar) {
+      toolbar = document.createElement('div');
+      toolbar.className = 'radar-sheet-toolbar';
+      toolbar.innerHTML = `
+        <input type="search" class="radar-sheet-search" id="radar-sheet-search" placeholder="Search title, source, location, metric..." autocomplete="off" />
+        <div class="radar-sheet-filters" id="radar-sheet-filters">
+          <button type="button" class="sheet-filter-pill is-active" data-filter="ALL">ALL</button>
+          <button type="button" class="sheet-filter-pill" data-filter="OPEN">OPEN / LIVE</button>
+          <button type="button" class="sheet-filter-pill" data-filter="FUNDED">FUNDED</button>
+          <button type="button" class="sheet-filter-pill" data-filter="CONFIRMED">CONFIRMED</button>
+        </div>
+        <span class="radar-sheet-count" id="radar-sheet-count"></span>
+      `;
+      section.insertBefore(toolbar, feedContainer);
+    }
+
+    const searchInput = document.getElementById('radar-sheet-search');
+    const filtersWrap = document.getElementById('radar-sheet-filters');
+    const countEl = document.getElementById('radar-sheet-count');
+
+    let activeFilter = 'ALL';
+
+    const draw = () => {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+      if (modeId === '__sources__') {
+        if (filtersWrap) filtersWrap.style.display = 'none';
+        const rows = SOURCES_DIRECTORY.filter((s) =>
+          !q || `${s.name} ${s.category} ${s.connector} ${s.url}`.toLowerCase().includes(q)
         );
-        count = filtered.length;
-        rowsHtml = `
+        if (countEl) countEl.textContent = `${rows.length} / ${SOURCES_DIRECTORY.length} SOURCES`;
+        feedContainer.innerHTML = `
           <table class="radar-sheet-table">
             <thead>
               <tr>
-                <th style="width:44px">#</th>
-                <th>SOURCE NAME</th>
-                <th style="width:130px">SECTOR</th>
-                <th style="width:95px">CONNECTOR</th>
-                <th style="width:150px">REGION</th>
-                <th style="width:120px">ACTION</th>
+                <th class="cell-idx">#</th>
+                <th>SOURCE</th>
+                <th>SECTOR</th>
+                <th>CONNECTOR</th>
+                <th>CADENCE</th>
+                <th>COORDS</th>
+                <th>TRUST</th>
+                <th>LINK</th>
               </tr>
             </thead>
             <tbody>
-              ${filtered.map((s, idx) => `
-                <tr class="sheet-row">
-                  <td class="cell-num">${String(idx + 1).padStart(2, '0')}</td>
-                  <td class="cell-title"><strong>${s.name}</strong></td>
-                  <td><span class="sheet-pill pill-sector">${s.sector}</span></td>
-                  <td><span class="sheet-pill pill-type">${s.type}</span></td>
-                  <td class="cell-loc">${s.region}</td>
-                  <td><a class="sheet-link-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">OPEN ↗</a></td>
+              ${rows.map((s, idx) => `
+                <tr>
+                  <td class="cell-idx">${idx + 1}</td>
+                  <td><a class="cell-title-link" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></td>
+                  <td><span class="cell-sector-pill">${s.category}</span></td>
+                  <td class="cell-date">${(s.connector || 'rss').toUpperCase()}</td>
+                  <td class="cell-date">${s.cadence_minutes}m</td>
+                  <td class="cell-loc">${(s.coords || []).join(', ')}</td>
+                  <td class="cell-date">${Math.round((s.trust_weight || 0.9) * 100)}%</td>
+                  <td><a class="cell-source-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">OPEN ↗</a></td>
                 </tr>
               `).join('')}
             </tbody>
-          </table>`;
-      } else {
-        let items = state.view === 'all' ? CONTENT_DB : getItemsForTopic(state.view);
-        if (state.status !== 'ALL') {
-          items = items.filter((item) => {
-            const st = (item.status || '').toUpperCase();
-            if (state.status === 'OPEN') return st.includes('OPEN') || st.includes('LIVE') || st.includes('ACTIVE');
-            if (state.status === 'FUNDED') return st.includes('FUNDED');
-            if (state.status === 'CONFIRMED') return st.includes('CONFIRMED') || st.includes('VERIFIED') || st.includes('RELEASED');
-            return true;
-          });
-        }
-        if (q) {
-          items = items.filter((item) =>
-            `${item.title} ${item.tagline} ${item.summary} ${item.source} ${item.location} ${item.category}`.toLowerCase().includes(q)
-          );
-        }
-        count = items.length;
-        rowsHtml = count === 0
-          ? '<div class="feed-empty">No signals match the current filter. Try clearing search or switching to All Sectors.</div>'
-          : `
-            <table class="radar-sheet-table">
-              <thead>
-                <tr>
-                  <th style="width:42px">#</th>
-                  <th style="width:118px">DATE</th>
-                  <th style="width:118px">SECTOR</th>
-                  <th>DISPATCH / SIGNAL</th>
-                  <th style="width:210px">KEY METRICS</th>
-                  <th style="width:110px">STATUS</th>
-                  <th style="width:145px">LOCATION</th>
-                  <th style="width:145px">SOURCE</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${items.map((item, idx) => {
-                  const metricsText = Object.entries(item.metrics || {})
-                    .map(([k, v]) => `<span class="sheet-metric"><b>${k.toUpperCase()}:</b> ${v}</span>`)
-                    .join('');
-                  const stClass = /OPEN|LIVE|ACTIVE/i.test(item.status) ? 'pill-open' : (/FUNDED/i.test(item.status) ? 'pill-funded' : 'pill-confirmed');
-                  return `
-                    <tr class="sheet-row">
-                      <td class="cell-num">${String(idx + 1).padStart(2, '0')}</td>
-                      <td class="cell-date">${item.date}</td>
-                      <td><span class="sheet-pill pill-sector">${sectorLabels[item.topicId] || item.topicId}</span></td>
-                      <td class="cell-main">
-                        <a class="sheet-title-link" href="${item.url || '#'}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-                        <div class="sheet-tagline">${item.tagline}</div>
-                      </td>
-                      <td class="cell-metrics">${metricsText}</td>
-                      <td><span class="sheet-pill ${stClass}">${item.status}</span></td>
-                      <td class="cell-loc">${item.location}</td>
-                      <td>
-                        <a class="sheet-link-btn" href="${item.url || '#'}" target="_blank" rel="noopener noreferrer">${item.source} ↗</a>
-                      </td>
-                    </tr>`;
-                }).join('')}
-              </tbody>
-            </table>`;
+          </table>
+        `;
+        return;
       }
 
-      const tableHost = feedContainer.querySelector('#radar-sheet-host');
-      const countEl = feedContainer.querySelector('#radar-sheet-count');
-      if (tableHost) tableHost.innerHTML = rowsHtml;
-      if (countEl) countEl.textContent = `${count} RECORDS`;
+      if (filtersWrap) filtersWrap.style.display = 'flex';
+      const baseItems = modeId === '__all__' ? getAllItems() : getItemsForTopic(modeId);
+      const rows = baseItems.filter((item) => {
+        const st = (item.status || '').toUpperCase();
+        if (activeFilter === 'OPEN' && !/OPEN|LIVE|ACTIVE|ROLLING/.test(st)) return false;
+        if (activeFilter === 'FUNDED' && !/FUNDED/.test(st)) return false;
+        if (activeFilter === 'CONFIRMED' && !/CONFIRMED|VERIFIED/.test(st)) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.tagline} ${item.summary} ${item.source} ${item.location} ${item.category} ${Object.values(item.metrics || {}).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countEl) countEl.textContent = `${rows.length} / ${baseItems.length} RECORDS`;
+
+      if (rows.length === 0) {
+        feedContainer.innerHTML = '<div class="feed-empty" style="padding:2rem;text-align:center;">No matching records. Clear search or switch filter.</div>';
+        return;
+      }
+
+      feedContainer.innerHTML = `
+        <table class="radar-sheet-table">
+          <thead>
+            <tr>
+              <th class="cell-idx">#</th>
+              <th>DATE</th>
+              <th>SECTOR</th>
+              <th>STATUS</th>
+              <th>DISPATCH &amp; SIGNAL SUMMARY</th>
+              <th>KEY METRICS</th>
+              <th>LOCATION</th>
+              <th>SOURCE</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((item, idx) => {
+              const isOpen = /OPEN|LIVE|ACTIVE|ROLLING/.test((item.status || '').toUpperCase());
+              const href = item.url || '#';
+              const metricsHtml = Object.entries(item.metrics || {}).map(([k, v]) =>
+                `<span class="cell-metric-tag">${k.toUpperCase()}: ${v}</span>`
+              ).join('');
+              return `
+                <tr>
+                  <td class="cell-idx">${idx + 1}</td>
+                  <td class="cell-date">${item.date || ''}</td>
+                  <td><span class="cell-sector-pill">${item.category || item.topicId}</span></td>
+                  <td><span class="cell-status-pill ${isOpen ? 'is-open' : ''}">${item.status || 'LIVE'}</span></td>
+                  <td>
+                    <a class="cell-title-link" href="${href}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+                    <p class="cell-summary">${item.summary || item.tagline || ''}</p>
+                  </td>
+                  <td><div class="cell-metrics">${metricsHtml}</div></td>
+                  <td class="cell-loc">${item.location || ''}</td>
+                  <td><a class="cell-source-btn" href="${href}" target="_blank" rel="noopener noreferrer">${item.source} ↗</a></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
     };
 
-    feedContainer.innerHTML = `
-      <div class="radar-sheet-toolbar">
-        <div class="sheet-tabs" role="tablist">
-          ${Object.entries(sectorLabels).map(([k, lbl]) => `
-            <button type="button" class="sheet-tab ${state.view === k ? 'is-active' : ''}" data-sheet-view="${k}">${lbl}</button>
-          `).join('')}
-        </div>
-        <div class="sheet-controls">
-          <input type="search" id="radar-sheet-search" class="sheet-search" placeholder="Filter signals, grants, fellowships, labs, Kazakhstan..." />
-          <div class="sheet-status-pills">
-            <button type="button" class="status-pill is-active" data-status="ALL">ALL</button>
-            <button type="button" class="status-pill" data-status="OPEN">OPEN / LIVE</button>
-            <button type="button" class="status-pill" data-status="FUNDED">FUNDED</button>
-            <button type="button" class="status-pill" data-status="CONFIRMED">VERIFIED</button>
-          </div>
-          <span id="radar-sheet-count" class="sheet-count">0 RECORDS</span>
-        </div>
-      </div>
-      <div id="radar-sheet-host" class="radar-sheet-scroll"></div>
-    `;
-
-    feedContainer.querySelectorAll('.sheet-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.view = btn.dataset.sheetView;
-        feedContainer.querySelectorAll('.sheet-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderTable();
-      });
-    });
-
-    feedContainer.querySelectorAll('.status-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.status = btn.dataset.status;
-        feedContainer.querySelectorAll('.status-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderTable();
-      });
-    });
-
-    const searchInput = feedContainer.querySelector('#radar-sheet-search');
     if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        state.query = e.target.value;
-        renderTable();
+      searchInput.value = '';
+      searchInput.oninput = draw;
+    }
+    if (filtersWrap) {
+      filtersWrap.querySelectorAll('.sheet-filter-pill').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.filter === 'ALL');
+        btn.onclick = () => {
+          activeFilter = btn.dataset.filter;
+          filtersWrap.querySelectorAll('.sheet-filter-pill').forEach((b) =>
+            b.classList.toggle('is-active', b === btn)
+          );
+          draw();
+        };
       });
     }
 
-    renderTable();
+    draw();
   }
 
   renderSubtopics(topic, defaultSubtopicId) {

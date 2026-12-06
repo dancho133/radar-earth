@@ -567,7 +567,163 @@ export const CURATED_SOURCES = [
   { name: 'Bluescreen.kz', sector: 'Kazakhstan', type: 'MEDIA', region: 'Almaty, KZ', url: 'https://bluescreen.kz/' },
   { name: 'MOST Ventures', sector: 'Kazakhstan', type: 'VC', region: 'Almaty, KZ', url: 'https://mostfund.vc/' },
   { name: 'nFactorial School', sector: 'Kazakhstan', type: 'EDU', region: 'Almaty, KZ', url: 'https://www.nfactorial.school/' },
-  { name: 'Product Hunt', sector: 'Startups', type: 'RSS', region: 'San Francisco', url: 'https://www.producthunt.com/' }
+  { name: 'Product Hunt', sector: 'Startups', type: 'RSS', region: 'San Francisco', url: 'https://www.producthunt.com/' },
+  // EXTRA VERIFIED DEC 2026 SIGNALS (AI, OPPORTUNITIES, RESEARCH, NEWS, STARTUPS)
+  {
+    id: 'ai-04',
+    topicId: 'ai-tech',
+    title: 'Google Releases Gemini 4 Neon & Amazon Ships Open-Weights Ergo',
+    tagline: 'Major December frontier drops push inference speed to 2,200 tok/s and slash debugging costs',
+    category: 'MODEL RELEASE',
+    status: 'VERIFIED',
+    location: 'Mountain View / Seattle',
+    date: 'DEC 2026',
+    metrics: { gemini: '4 NEON', amazon: 'ERGO OPEN', speed: '2,200 TOK/S' },
+    summary: 'Google launched Gemini 4 Neon alongside Amazon open-weights Ergo, with real-world debugging benchmarks showing Gemini 4 Neon leading accuracy while Ergo undercuts Qwen by 6.5x on cost.',
+    source: 'VentureBeat',
+    url: 'https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap'
+  },
+  {
+    id: 'ai-05',
+    topicId: 'ai-tech',
+    title: 'AI Models Shipped This Week: Qwen4, Amazon Ergo & Gemini 4 Live',
+    tagline: 'Weekly model frontier rollup covering open-weight and multimodal releases',
+    category: 'FRONTIER ROLLUP',
+    status: 'LIVE',
+    location: 'Global AI Labs',
+    date: 'DEC 6, 2026',
+    metrics: { models: 'QWEN4 / ERGO', live: 'GEMINI 4', cadence: 'WEEKLY' },
+    summary: 'Consolidated release tracking for Qwen4, Amazon Ergo, and Gemini 4 Live — direct signal on model capabilities without social media hype.',
+    source: 'MLQ.ai Newsroom',
+    url: 'https://mlq.ai/news/ai-models-shipped-this-week-qwen4-amazon-ergo-and-gemini-4-live/'
+  },
+  {
+    id: 'ai-06',
+    topicId: 'ai-tech',
+    title: 'Anthropic Tests Opus Next & Sonnet Next Checkpoints',
+    tagline: 'Next-generation Claude pretraining timeline shifts toward January 2027 window',
+    category: 'LAB INTELLIGENCE',
+    status: 'WATCH',
+    location: 'San Francisco, California',
+    date: 'DEC 6, 2026',
+    metrics: { models: 'OPUS / SONNET NEXT', window: 'JAN 2027', lab: 'ANTHROPIC' },
+    summary: 'Reports indicate Anthropic is evaluating Opus Next and Sonnet Next internal checkpoints while adjusting next-frontier pretraining schedules into January.',
+    source: 'Tremor Wire',
+    url: 'https://tremorwire.com/s/anthropic-tests-opus-next-sonnet-next-checkpoints-report-say-fdf0ba'
+  },
+  {
+    id: 'opp-07',
+    topicId: 'opportunities',
+    title: 'HackOut! 2027: Free Global Hackathon for High School Students',
+    tagline: '$3,000 prize pool dedicated specifically to high school builders worldwide',
+    category: 'HIGH SCHOOL HACKATHON',
+    status: 'OPEN NOW',
+    location: 'Online (Global)',
+    date: 'DEC 2026 - 2027',
+    metrics: { prizes: '$3,000 USD', eligibility: 'HIGH SCHOOL', entry: 'FREE' },
+    summary: 'International online hackathon built specifically for high school developers and designers, open to solo builders and teams globally.',
+    source: 'OpportunityLab',
+    url: 'https://opportunitylab.net/hackout-2027-hackathon-high-school-students/'
+  },
+  {
+    id: 'opp-08',
+    topicId: 'opportunities',
+    title: 'IncuVersity 2027: AI Entrepreneurship Programme With Anthropic',
+    tagline: 'Structured student AI founder track backed by Anthropic ecosystem tools',
+    category: 'AI INCUBATOR',
+    status: 'OPEN NOW',
+    location: 'Global / Remote',
+    date: '2027 COHORT',
+    metrics: { partner: 'ANTHROPIC', track: 'AI FOUNDERS', level: 'STUDENTS' },
+    summary: 'IncuVersity 2027 pairs student builders with Anthropic AI entrepreneurship mentorship to turn prototypes into shipped startups.',
+    source: 'OpportunityLab',
+    url: 'https://opportunitylab.net/incuversity-2027-ai-entrepreneurship-anthropic/'
+  },
+  {
+    id: 'opp-09',
+    topicId: 'opportunities',
+    title: 'ChangemakerXchange Responsible Tech & AI Fellowship (€1,200)',
+    tagline: 'Online fellowship with €1,200 stipend for young innovators across Asia-Pacific & Europe',
+    category: 'FELLOWSHIP',
+    status: 'OPEN NOW',
+    location: 'Asia-Pacific / Europe',
+    date: 'DEC 2026',
+    metrics: { stipend: '€1,200', format: 'ONLINE', focus: 'RESPONSIBLE AI' },
+    summary: 'Paid online fellowship supporting young technologists building socially impactful and responsible AI projects across Asia-Pacific, Europe, and MENA.',
+    source: 'Youth Works Hub',
+    url: 'https://youthworkshub.org/37190'
+  },
+  {
+    id: 'opp-10',
+    topicId: 'opportunities',
+    title: 'Wave Winter Research Fellowship 2026-2027 (Free Online STEM)',
+    tagline: 'Zero-cost mentored online STEM & AI research fellowship for students',
+    category: 'RESEARCH FELLOWSHIP',
+    status: 'OPEN NOW',
+    location: 'Online (Global)',
+    date: 'WINTER 2026-2027',
+    metrics: { cost: '$0 FREE', field: 'STEM / AI', format: 'MENTORED' },
+    summary: 'Free remote STEM research fellowship pairing high school and undergraduate students with mentors to publish independent technical projects.',
+    source: 'Fully Funded Scholarships',
+    url: 'https://fully-fundedscholarships.com/2026/11/18/wave-winter-research-fellowship-2026-2027-free-online-stem-research-for-students/'
+  },
+  {
+    id: 'col-04',
+    topicId: 'college',
+    title: 'AskSia AI Literacy Scholarship: Two $1,500 Student Awards',
+    tagline: 'Merit awards for students building and applying AI tools responsibly',
+    category: 'SCHOLARSHIP',
+    status: 'OPEN',
+    location: 'Global Students',
+    date: '2026-2027',
+    metrics: { award: '2X $1,500', focus: 'AI LITERACY', level: 'HS / UNDERGRAD' },
+    summary: 'Scholarship awards supporting high school and college students demonstrating practical AI literacy and real-world project building.',
+    source: 'ScholarGem',
+    url: 'https://scholargem.org/asksia-ai-literacy-scholarship/'
+  },
+  {
+    id: 'col-05',
+    topicId: 'college',
+    title: 'ILF FutureLab 2027: High School AI & Entrepreneurship Program',
+    tagline: 'Selective youth AI leadership and venture-building cohort for high schoolers',
+    category: 'YOUTH PROGRAM',
+    status: 'OPEN',
+    location: 'Global / Virtual',
+    date: '2027 COHORT',
+    metrics: { audience: 'HIGH SCHOOL', focus: 'AI + STARTUPS', issuer: 'ILF' },
+    summary: 'International Leadership Foundation program helping high school students design, validate, and pitch applied AI ventures.',
+    source: 'VisibleTogether',
+    url: 'https://visibletogether.com/ilf-futurelab-2027-high-school-ai-entrepreneurship-program/'
+  },
+  {
+    id: 'news-04',
+    topicId: 'news',
+    title: 'US Ignites Data Center Supply Shock Across Asia',
+    tagline: 'New compute export dynamics reshape Asian cloud and energy buildouts',
+    category: 'MACRO & COMPUTE',
+    status: 'ACTIVE',
+    location: 'Asia-Pacific / Washington',
+    date: 'DEC 1, 2026',
+    metrics: { region: 'ASIA-PACIFIC', sector: 'DATA CENTERS', impact: 'HIGH' },
+    summary: 'Shifting US semiconductor and cloud rules are triggering immediate capital reallocation across Asian sovereign data center hubs.',
+    source: 'POLITICO Surge',
+    url: 'https://www.politico.com/newsletters/politico-surge/2026/12/01/us-ignites-data-center-shock-in-asia-01185813'
+  },
+  {
+    id: 'startups-05',
+    topicId: 'startups',
+    title: 'India Leads Soket $27M Sovereign AI Model Round',
+    tagline: 'Domestic capital steps in to fund regional foundation model training',
+    category: 'VENTURE RECORD',
+    status: 'FUNDED',
+    location: 'Bengaluru, India',
+    date: 'DEC 1, 2026',
+    metrics: { round: '$27M', focus: 'SOVEREIGN AI', region: 'ASIA' },
+    summary: 'Soket closed $27M led by regional backers to train sovereign multilingual foundation models after traditional Western VCs hesitated.',
+    source: 'TechCrunch',
+    url: 'https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/'
+  }
+
 ];
 
 export function getItemsForTopic(topicId) {
@@ -578,3 +734,428 @@ export function getItemsForTopic(topicId) {
 export function getItemById(id) {
   return CONTENT_DB.find((item) => item.id === id) || null;
 }
+
+export const SOURCES_DIRECTORY = [
+  {
+    "id": "anthropic-claude-corps",
+    "name": "Anthropic Claude Corps & AI Safety Fellows",
+    "connector": "exa-html",
+    "url": "https://www.anthropic.com/claude-corps/fellow",
+    "category": "opportunities",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 360,
+    "trust_weight": 0.99,
+    "enabled": true
+  },
+  {
+    "id": "openai-news-rss",
+    "name": "OpenAI News & Fellowships",
+    "connector": "rss",
+    "url": "https://openai.com/news/rss.xml",
+    "category": "ai-tech",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 60,
+    "trust_weight": 0.99,
+    "enabled": true
+  },
+  {
+    "id": "openai-foundation",
+    "name": "OpenAI Foundation Frontier for All",
+    "connector": "exa-html",
+    "url": "https://openaifoundation.org/news/introducing-frontier-for-all",
+    "category": "opportunities",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 360,
+    "trust_weight": 0.98,
+    "enabled": true
+  },
+  {
+    "id": "deepmind-blog-rss",
+    "name": "Google DeepMind Blog",
+    "connector": "rss",
+    "url": "https://deepmind.google/blog/rss.xml",
+    "category": "research",
+    "coords": [
+      51.51,
+      -0.13
+    ],
+    "cadence_minutes": 60,
+    "trust_weight": 0.99,
+    "enabled": true
+  },
+  {
+    "id": "deepmind-education",
+    "name": "Google DeepMind Education & Scholarships",
+    "connector": "exa-html",
+    "url": "https://deepmind.google/education/",
+    "category": "college",
+    "coords": [
+      51.51,
+      -0.13
+    ],
+    "cadence_minutes": 720,
+    "trust_weight": 0.97,
+    "enabled": true
+  },
+  {
+    "id": "anthropic-newsroom",
+    "name": "Anthropic Newsroom",
+    "connector": "exa-html",
+    "url": "https://www.anthropic.com/news",
+    "category": "ai-tech",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.99,
+    "enabled": true
+  },
+  {
+    "id": "nvidia-blog-rss",
+    "name": "NVIDIA Blog (GPU / CUDA / Jensen Huang)",
+    "connector": "rss",
+    "url": "https://blogs.nvidia.com/feed/",
+    "category": "ai-tech",
+    "coords": [
+      37.35,
+      -121.96
+    ],
+    "cadence_minutes": 60,
+    "trust_weight": 0.97,
+    "enabled": true
+  },
+  {
+    "id": "huggingface-blog-rss",
+    "name": "Hugging Face Blog",
+    "connector": "rss",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "category": "ai-tech",
+    "coords": [
+      48.86,
+      2.35
+    ],
+    "cadence_minutes": 60,
+    "trust_weight": 0.96,
+    "enabled": true
+  },
+  {
+    "id": "meta-ai-blog",
+    "name": "Meta AI Blog",
+    "connector": "exa-html",
+    "url": "https://ai.meta.com/blog/",
+    "category": "ai-tech",
+    "coords": [
+      37.45,
+      -122.18
+    ],
+    "cadence_minutes": 240,
+    "trust_weight": 0.96,
+    "enabled": true
+  },
+  {
+    "id": "semianalysis-rss",
+    "name": "SemiAnalysis (Silicon & Data Centers)",
+    "connector": "rss",
+    "url": "https://newsletter.semianalysis.com/feed",
+    "category": "ai-tech",
+    "coords": [
+      30.27,
+      -97.74
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.98,
+    "enabled": true
+  },
+  {
+    "id": "arxiv-cs-ai",
+    "name": "arXiv cs.AI Preprints",
+    "connector": "rss",
+    "url": "https://rss.arxiv.org/rss/cs.AI",
+    "category": "research",
+    "coords": [
+      42.44,
+      -76.5
+    ],
+    "cadence_minutes": 360,
+    "trust_weight": 0.95,
+    "enabled": true
+  },
+  {
+    "id": "hackernews-algolia",
+    "name": "Hacker News (Points > 30)",
+    "connector": "json-api",
+    "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>30",
+    "category": "ai-tech",
+    "coords": [
+      37.39,
+      -122.08
+    ],
+    "cadence_minutes": 60,
+    "trust_weight": 0.92,
+    "enabled": true
+  },
+  {
+    "id": "habr-ai-rss",
+    "name": "Habr AI Hub",
+    "connector": "rss",
+    "url": "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru",
+    "category": "ai-tech",
+    "coords": [
+      55.75,
+      37.62
+    ],
+    "cadence_minutes": 120,
+    "trust_weight": 0.88,
+    "enabled": true
+  },
+  {
+    "id": "habr-startups-rss",
+    "name": "Habr Startups Hub",
+    "connector": "rss",
+    "url": "https://habr.com/ru/rss/hubs/startuprise/articles/all/?fl=ru",
+    "category": "startups",
+    "coords": [
+      55.75,
+      37.62
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.86,
+    "enabled": true
+  },
+  {
+    "id": "techcrunch-rss",
+    "name": "TechCrunch",
+    "connector": "rss",
+    "url": "https://techcrunch.com/feed/",
+    "category": "startups",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 60,
+    "trust_weight": 0.93,
+    "enabled": true
+  },
+  {
+    "id": "crunchbase-news-rss",
+    "name": "Crunchbase News",
+    "connector": "rss",
+    "url": "https://news.crunchbase.com/feed/",
+    "category": "startups",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 120,
+    "trust_weight": 0.94,
+    "enabled": true
+  },
+  {
+    "id": "the-information-rss",
+    "name": "The Information",
+    "connector": "rss",
+    "url": "https://www.theinformation.com/feed",
+    "category": "startups",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 120,
+    "trust_weight": 0.95,
+    "enabled": true
+  },
+  {
+    "id": "producthunt-rss",
+    "name": "Product Hunt",
+    "connector": "rss",
+    "url": "https://www.producthunt.com/feed",
+    "category": "startups",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.87,
+    "enabled": true
+  },
+  {
+    "id": "launch-yc",
+    "name": "Launch YC",
+    "connector": "exa-html",
+    "url": "https://www.ycombinator.com/launches",
+    "category": "startups",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 240,
+    "trust_weight": 0.95,
+    "enabled": true
+  },
+  {
+    "id": "yc-early-decision",
+    "name": "Y Combinator Early Decision",
+    "connector": "exa-html",
+    "url": "https://www.ycombinator.com/early-decision",
+    "category": "opportunities",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 720,
+    "trust_weight": 0.98,
+    "enabled": true
+  },
+  {
+    "id": "1517-medici",
+    "name": "1517 Fund Medici Project",
+    "connector": "exa-html",
+    "url": "https://www.1517fund.com/medici",
+    "category": "opportunities",
+    "coords": [
+      32.72,
+      -117.16
+    ],
+    "cadence_minutes": 720,
+    "trust_weight": 0.96,
+    "enabled": true
+  },
+  {
+    "id": "emergent-ventures",
+    "name": "Emergent Ventures (Mercatus)",
+    "connector": "exa-html",
+    "url": "https://www.mercatus.org/emergent-ventures",
+    "category": "opportunities",
+    "coords": [
+      38.88,
+      -77.1
+    ],
+    "cadence_minutes": 720,
+    "trust_weight": 0.96,
+    "enabled": true
+  },
+  {
+    "id": "devpost-hackathons",
+    "name": "Devpost Open Hackathons",
+    "connector": "json-api",
+    "url": "https://devpost.com/api/hackathons?status[]=open&status[]=upcoming&order_by=recently-added",
+    "category": "opportunities",
+    "coords": [
+      40.71,
+      -74.01
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.93,
+    "enabled": true
+  },
+  {
+    "id": "mlh-events",
+    "name": "Major League Hacking (MLH)",
+    "connector": "exa-html",
+    "url": "https://www.mlh.com/events/prizes",
+    "category": "college",
+    "coords": [
+      40.71,
+      -74.01
+    ],
+    "cadence_minutes": 360,
+    "trust_weight": 0.93,
+    "enabled": true
+  },
+  {
+    "id": "kaggle-competitions",
+    "name": "Kaggle Competitions API",
+    "connector": "json-api",
+    "url": "https://www.kaggle.com/api/v1/competitions/list",
+    "category": "research",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 360,
+    "trust_weight": 0.95,
+    "enabled": true
+  },
+  {
+    "id": "github-education",
+    "name": "GitHub Education Student Pack",
+    "connector": "exa-html",
+    "url": "https://education.github.com/pack",
+    "category": "college",
+    "coords": [
+      37.77,
+      -122.42
+    ],
+    "cadence_minutes": 1440,
+    "trust_weight": 0.96,
+    "enabled": true
+  },
+  {
+    "id": "astana-hub",
+    "name": "Astana Hub Programs & Hackathons",
+    "connector": "exa-html",
+    "url": "https://astanahub.com/en/startup/",
+    "category": "kazakhstan",
+    "coords": [
+      51.16,
+      71.47
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.98,
+    "enabled": true
+  },
+  {
+    "id": "digitalbusiness-kz",
+    "name": "Digital Business KZ",
+    "connector": "exa-html",
+    "url": "https://digitalbusiness.kz/",
+    "category": "kazakhstan",
+    "coords": [
+      43.24,
+      76.89
+    ],
+    "cadence_minutes": 120,
+    "trust_weight": 0.94,
+    "enabled": true
+  },
+  {
+    "id": "bluescreen-kz",
+    "name": "Bluescreen.kz",
+    "connector": "exa-html",
+    "url": "https://bluescreen.kz/",
+    "category": "kazakhstan",
+    "coords": [
+      43.24,
+      76.89
+    ],
+    "cadence_minutes": 180,
+    "trust_weight": 0.9,
+    "enabled": true
+  },
+  {
+    "id": "most-ventures",
+    "name": "MOST Ventures & Incubator",
+    "connector": "exa-html",
+    "url": "https://mostfund.vc/",
+    "category": "kazakhstan",
+    "coords": [
+      43.24,
+      76.89
+    ],
+    "cadence_minutes": 360,
+    "trust_weight": 0.92,
+    "enabled": true
+  }
+];
+
+export function getAllItems() { return CONTENT_DB; }

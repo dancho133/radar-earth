@@ -1,0 +1,427 @@
+{
+  "schema_version": 3,
+  "updated_at": "2026-12-06",
+  "mission": "We removed all the noise from the entire internet — high-signal world, AI, startup, Kazakhstan, and student opportunity registry.",
+  "sources": [
+    {
+      "id": "anthropic-claude-corps",
+      "name": "Anthropic Claude Corps & AI Safety Fellows",
+      "connector": "exa-html",
+      "url": "https://www.anthropic.com/claude-corps/fellow",
+      "category": "opportunities",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 360,
+      "trust_weight": 0.99,
+      "enabled": true
+    },
+    {
+      "id": "openai-news-rss",
+      "name": "OpenAI News & Fellowships",
+      "connector": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "ai-tech",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 60,
+      "trust_weight": 0.99,
+      "enabled": true
+    },
+    {
+      "id": "openai-foundation",
+      "name": "OpenAI Foundation Frontier for All",
+      "connector": "exa-html",
+      "url": "https://openaifoundation.org/news/introducing-frontier-for-all",
+      "category": "opportunities",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 360,
+      "trust_weight": 0.98,
+      "enabled": true
+    },
+    {
+      "id": "deepmind-blog-rss",
+      "name": "Google DeepMind Blog",
+      "connector": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "category": "research",
+      "coords": [
+        51.51,
+        -0.13
+      ],
+      "cadence_minutes": 60,
+      "trust_weight": 0.99,
+      "enabled": true
+    },
+    {
+      "id": "deepmind-education",
+      "name": "Google DeepMind Education & Scholarships",
+      "connector": "exa-html",
+      "url": "https://deepmind.google/education/",
+      "category": "college",
+      "coords": [
+        51.51,
+        -0.13
+      ],
+      "cadence_minutes": 720,
+      "trust_weight": 0.97,
+      "enabled": true
+    },
+    {
+      "id": "anthropic-newsroom",
+      "name": "Anthropic Newsroom",
+      "connector": "exa-html",
+      "url": "https://www.anthropic.com/news",
+      "category": "ai-tech",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.99,
+      "enabled": true
+    },
+    {
+      "id": "nvidia-blog-rss",
+      "name": "NVIDIA Blog (GPU / CUDA / Jensen Huang)",
+      "connector": "rss",
+      "url": "https://blogs.nvidia.com/feed/",
+      "category": "ai-tech",
+      "coords": [
+        37.35,
+        -121.96
+      ],
+      "cadence_minutes": 60,
+      "trust_weight": 0.97,
+      "enabled": true
+    },
+    {
+      "id": "huggingface-blog-rss",
+      "name": "Hugging Face Blog",
+      "connector": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "category": "ai-tech",
+      "coords": [
+        48.86,
+        2.35
+      ],
+      "cadence_minutes": 60,
+      "trust_weight": 0.96,
+      "enabled": true
+    },
+    {
+      "id": "meta-ai-blog",
+      "name": "Meta AI Blog",
+      "connector": "exa-html",
+      "url": "https://ai.meta.com/blog/",
+      "category": "ai-tech",
+      "coords": [
+        37.45,
+        -122.18
+      ],
+      "cadence_minutes": 240,
+      "trust_weight": 0.96,
+      "enabled": true
+    },
+    {
+      "id": "semianalysis-rss",
+      "name": "SemiAnalysis (Silicon & Data Centers)",
+      "connector": "rss",
+      "url": "https://newsletter.semianalysis.com/feed",
+      "category": "ai-tech",
+      "coords": [
+        30.27,
+        -97.74
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.98,
+      "enabled": true
+    },
+    {
+      "id": "arxiv-cs-ai",
+      "name": "arXiv cs.AI Preprints",
+      "connector": "rss",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "category": "research",
+      "coords": [
+        42.44,
+        -76.5
+      ],
+      "cadence_minutes": 360,
+      "trust_weight": 0.95,
+      "enabled": true
+    },
+    {
+      "id": "hackernews-algolia",
+      "name": "Hacker News (Points > 30)",
+      "connector": "json-api",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points>30",
+      "category": "ai-tech",
+      "coords": [
+        37.39,
+        -122.08
+      ],
+      "cadence_minutes": 60,
+      "trust_weight": 0.92,
+      "enabled": true
+    },
+    {
+      "id": "habr-ai-rss",
+      "name": "Habr AI Hub",
+      "connector": "rss",
+      "url": "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru",
+      "category": "ai-tech",
+      "coords": [
+        55.75,
+        37.62
+      ],
+      "cadence_minutes": 120,
+      "trust_weight": 0.88,
+      "enabled": true
+    },
+    {
+      "id": "habr-startups-rss",
+      "name": "Habr Startups Hub",
+      "connector": "rss",
+      "url": "https://habr.com/ru/rss/hubs/startuprise/articles/all/?fl=ru",
+      "category": "startups",
+      "coords": [
+        55.75,
+        37.62
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.86,
+      "enabled": true
+    },
+    {
+      "id": "techcrunch-rss",
+      "name": "TechCrunch",
+      "connector": "rss",
+      "url": "https://techcrunch.com/feed/",
+      "category": "startups",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 60,
+      "trust_weight": 0.93,
+      "enabled": true
+    },
+    {
+      "id": "crunchbase-news-rss",
+      "name": "Crunchbase News",
+      "connector": "rss",
+      "url": "https://news.crunchbase.com/feed/",
+      "category": "startups",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 120,
+      "trust_weight": 0.94,
+      "enabled": true
+    },
+    {
+      "id": "the-information-rss",
+      "name": "The Information",
+      "connector": "rss",
+      "url": "https://www.theinformation.com/feed",
+      "category": "startups",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 120,
+      "trust_weight": 0.95,
+      "enabled": true
+    },
+    {
+      "id": "producthunt-rss",
+      "name": "Product Hunt",
+      "connector": "rss",
+      "url": "https://www.producthunt.com/feed",
+      "category": "startups",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.87,
+      "enabled": true
+    },
+    {
+      "id": "launch-yc",
+      "name": "Launch YC",
+      "connector": "exa-html",
+      "url": "https://www.ycombinator.com/launches",
+      "category": "startups",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 240,
+      "trust_weight": 0.95,
+      "enabled": true
+    },
+    {
+      "id": "yc-early-decision",
+      "name": "Y Combinator Early Decision",
+      "connector": "exa-html",
+      "url": "https://www.ycombinator.com/early-decision",
+      "category": "opportunities",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 720,
+      "trust_weight": 0.98,
+      "enabled": true
+    },
+    {
+      "id": "1517-medici",
+      "name": "1517 Fund Medici Project",
+      "connector": "exa-html",
+      "url": "https://www.1517fund.com/medici",
+      "category": "opportunities",
+      "coords": [
+        32.72,
+        -117.16
+      ],
+      "cadence_minutes": 720,
+      "trust_weight": 0.96,
+      "enabled": true
+    },
+    {
+      "id": "emergent-ventures",
+      "name": "Emergent Ventures (Mercatus)",
+      "connector": "exa-html",
+      "url": "https://www.mercatus.org/emergent-ventures",
+      "category": "opportunities",
+      "coords": [
+        38.88,
+        -77.1
+      ],
+      "cadence_minutes": 720,
+      "trust_weight": 0.96,
+      "enabled": true
+    },
+    {
+      "id": "devpost-hackathons",
+      "name": "Devpost Open Hackathons",
+      "connector": "json-api",
+      "url": "https://devpost.com/api/hackathons?status[]=open&status[]=upcoming&order_by=recently-added",
+      "category": "opportunities",
+      "coords": [
+        40.71,
+        -74.01
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.93,
+      "enabled": true
+    },
+    {
+      "id": "mlh-events",
+      "name": "Major League Hacking (MLH)",
+      "connector": "exa-html",
+      "url": "https://www.mlh.com/events/prizes",
+      "category": "college",
+      "coords": [
+        40.71,
+        -74.01
+      ],
+      "cadence_minutes": 360,
+      "trust_weight": 0.93,
+      "enabled": true
+    },
+    {
+      "id": "kaggle-competitions",
+      "name": "Kaggle Competitions API",
+      "connector": "json-api",
+      "url": "https://www.kaggle.com/api/v1/competitions/list",
+      "category": "research",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 360,
+      "trust_weight": 0.95,
+      "enabled": true
+    },
+    {
+      "id": "github-education",
+      "name": "GitHub Education Student Pack",
+      "connector": "exa-html",
+      "url": "https://education.github.com/pack",
+      "category": "college",
+      "coords": [
+        37.77,
+        -122.42
+      ],
+      "cadence_minutes": 1440,
+      "trust_weight": 0.96,
+      "enabled": true
+    },
+    {
+      "id": "astana-hub",
+      "name": "Astana Hub Programs & Hackathons",
+      "connector": "exa-html",
+      "url": "https://astanahub.com/en/startup/",
+      "category": "kazakhstan",
+      "coords": [
+        51.16,
+        71.47
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.98,
+      "enabled": true
+    },
+    {
+      "id": "digitalbusiness-kz",
+      "name": "Digital Business KZ",
+      "connector": "exa-html",
+      "url": "https://digitalbusiness.kz/",
+      "category": "kazakhstan",
+      "coords": [
+        43.24,
+        76.89
+      ],
+      "cadence_minutes": 120,
+      "trust_weight": 0.94,
+      "enabled": true
+    },
+    {
+      "id": "bluescreen-kz",
+      "name": "Bluescreen.kz",
+      "connector": "exa-html",
+      "url": "https://bluescreen.kz/",
+      "category": "kazakhstan",
+      "coords": [
+        43.24,
+        76.89
+      ],
+      "cadence_minutes": 180,
+      "trust_weight": 0.9,
+      "enabled": true
+    },
+    {
+      "id": "most-ventures",
+      "name": "MOST Ventures & Incubator",
+      "connector": "exa-html",
+      "url": "https://mostfund.vc/",
+      "category": "kazakhstan",
+      "coords": [
+        43.24,
+        76.89
+      ],
+      "cadence_minutes": 360,
+      "trust_weight": 0.92,
+      "enabled": true
+    }
+  ]
+}
