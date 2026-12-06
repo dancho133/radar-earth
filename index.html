@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>radar. — Planetary Intelligence &amp; Observation</title>
+  <meta name="description" content="radar. Cinematic 3D planetary observation terminal tracking global technology, AI research, and Eurasian corridors.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph & Social Sharing Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://radar-planet-alpha.vercel.app/">
+  <meta property="og:title" content="radar. — Planetary Intelligence &amp; Observation">
+  <meta property="og:description" content="Cinematic 3D planetary observation terminal tracking global technology, AI research, and Eurasian corridors.">
+  <meta property="og:image" content="assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="radar. — Planetary Intelligence &amp; Observation">
+  <meta name="twitter:description" content="Cinematic 3D planetary observation terminal tracking global technology, AI research, and Eurasian corridors.">
+  <meta name="twitter:image" content="assets/og-preview.png">
+  <meta name="theme-color" content="#030604">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/radar-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/radar-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/radar-display-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/radar-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/style.css?v=7.1">
+</head>
+<body>
+  <div id="app-root">
+    <!-- Cinematic Orbital Radar Preloader (Cyber-Globe, Neon-Green Reticle, Frequency Cytogram) -->
+    <div id="radar-preloader" class="radar-preloader" role="status" aria-live="polite">
+      <div class="preloader-backdrop"></div>
+      <div class="preloader-grid" aria-hidden="true"></div>
+      <div class="preloader-scanlines" aria-hidden="true"></div>
+
+      <div class="preloader-center-content">
+        <!-- Target Reticle Assembly -->
+        <div class="preloader-radar-assembly" aria-hidden="true">
+          <!-- Compass Bezel -->
+          <div class="radar-compass-ring">
+            <span class="compass-deg deg-0">000°</span>
+            <span class="compass-deg deg-90">090°</span>
+            <span class="compass-deg deg-180">180°</span>
+            <span class="compass-deg deg-270">270°</span>
+          </div>
+          <!-- Outer rotating radar ticks -->
+          <div class="radar-ticks-ring"></div>
+          <!-- Sweeping radar beam -->
+          <div class="radar-sweep-beam"></div>
+          <!-- Concentric range rings -->
+          <div class="radar-range-ring r-1"></div>
+          <div class="radar-range-ring r-2"></div>
+          <div class="radar-range-ring r-3"></div>
+          <!-- Crosshairs -->
+          <div class="radar-crosshair crosshair-x"></div>
+          <div class="radar-crosshair crosshair-y"></div>
+
+          <!-- Dynamic SVG Green Progress Ring -->
+          <svg class="radar-svg-dial" viewBox="0 0 240 240">
+            <circle class="dial-bg" cx="120" cy="120" r="108"></circle>
+            <circle class="dial-fill" id="preloader-dial-fill" cx="120" cy="120" r="108"></circle>
+          </svg>
+
+          <!-- Central Core: Holographic Target & Telemetry Counter -->
+          <div class="radar-core-hub">
+            <div class="core-ping-wave"></div>
+            <div class="core-globe-holo"></div>
+            <div class="core-telemetry-readout">
+              <span class="telemetry-percent" id="preloader-percent-num">00</span><span class="telemetry-unit">%</span>
+            </div>
+            <div class="core-subtext">ORBIT.LOCK</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Frequency Cytogram (Audio-Radar Spectral Analyzer) -->
+        <div class="preloader-cytogram" id="preloader-cytogram" aria-hidden="true">
+          <!-- 28 animated frequency bars generated dynamically in JS -->
+        </div>
+
+        <!-- Telemetry Status Panel -->
+        <div class="preloader-status-strip">
+          <div class="status-indicator-pill">
+            <span class="status-pulse-beacon"></span>
+            <span class="status-phase-title" id="preloader-phase-title">INITIALIZING 3D ORBITAL SENSORS</span>
+          </div>
+          <div class="status-ticker-message" id="preloader-ticker-msg">
+            CONNECTING TO DEEP-SPACE TELEMETRY NETWORK...
+          </div>
+          <div class="status-coordinates-code">
+            LAT: 51.16° N &nbsp;|&nbsp; LON: 71.47° E &nbsp;|&nbsp; ALT: 35,786 KM &nbsp;|&nbsp; SATELLITE: RADAR-1
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subdued editorial topic navigation bar with Status Badge -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <!-- High-Precision SVG Radar Monogram & Logotype (Non-Shrinking Vector Emblem) -->
+        <a href="#" class="header-brand" id="header-brand" aria-label="radar. Planetary Intelligence &amp; Observation">
+          <div class="brand-radar-reticle" aria-hidden="true">
+            <svg class="radar-logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle class="radar-ring-outer" cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="2 3"/>
+              <circle class="radar-ring-mid" cx="18" cy="18" r="10.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
+              <circle class="radar-ring-inner" cx="18" cy="18" r="5" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.75"/>
+              <line x1="18" y1="2" x2="18" y2="6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="18" y1="29.5" x2="18" y2="34" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="2" y1="18" x2="6.5" y2="18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="29.5" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="radar-sweep-assembly">
+                <path d="M18 18 L31.85 10 A16 16 0 0 0 18 2 Z" fill="url(#brand-sweep-gradient)"/>
+                <line x1="18" y1="18" x2="31.85" y2="10" stroke="#00ff88" stroke-width="1.4" stroke-linecap="round"/>
+              </g>
+              <circle cx="18" cy="18" r="2.2" fill="#00ff88" class="radar-center-blip"/>
+              <defs>
+                <linearGradient id="brand-sweep-gradient" x1="18" y1="18" x2="31.85" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00ff88" stop-opacity="0.06"/>
+                  <stop offset="60%" stop-color="#00ff88" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#00ff88" stop-opacity="0.70"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-logotype">radar<span class="brand-logotype-dot">.</span></span>
+        </a>
+
+        <nav id="topic-nav" class="topic-nav" aria-label="Topics">
+          <ul id="topic-nav-list" class="topic-nav-list">
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="news" aria-pressed="false">News</button></li>
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="ai-tech" aria-pressed="false">AI &amp; Tech</button></li>
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="startups" aria-pressed="false">Startups</button></li>
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="research" aria-pressed="false">Research</button></li>
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="opportunities" aria-pressed="false">Opportunities</button></li>
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="college" aria-pressed="false">College</button></li>
+            <li class="topic-nav-item"><button type="button" class="topic-nav-btn" data-topic-id="kazakhstan" aria-pressed="false">Kazakhstan</button></li>
+          </ul>
+        </nav>
+        </div>
+    </header>
+
+    <!-- Accessible topic panel / modal dialog -->
+    <dialog id="topic-dialog" class="topic-dialog" aria-labelledby="dialog-topic-title" aria-modal="true">
+      <div class="dialog-inner">
+        <div class="dialog-header">
+          <nav class="dialog-nav" aria-label="Select topic">
+            <div id="dialog-topic-buttons" class="dialog-topic-buttons"></div>
+          </nav>
+          <button type="button" id="topic-dialog-close" class="dialog-close-btn" aria-label="Close topic panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="topic-meta">
+            <h2 id="dialog-topic-title" class="dialog-title"></h2>
+            <p id="dialog-topic-tagline" class="dialog-tagline"></p>
+          </div>
+          <div id="dialog-subtopics-container" class="dialog-subtopics-container">
+            <div class="subtopics-header-label">Focus Areas</div>
+            <div id="dialog-subtopics-list" class="subtopics-list"></div>
+            <p id="dialog-subtopic-desc" class="subtopic-desc"></p>
+          </div>
+          <div class="dialog-scope-card">
+            <div class="scope-heading">Coverage Scope</div>
+            <p id="dialog-topic-scope" class="scope-text"></p>
+          </div>
+          <!-- Live Verified Intelligence Feed -->
+          <div class="dialog-feed-section">
+            <div class="feed-section-header">
+              <span class="feed-section-label">LIVE INTELLIGENCE FEED // ACTIVE DOSSIERS</span>
+              <span class="feed-badge-pulse">● VERIFIED</span>
+            </div>
+            <div id="dialog-feed-container" class="dialog-feed-container"></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Fixed 3D canvas viewport -->
+    <div id="canvas-container" aria-label="Interactive 3D Earth globe">
+      <canvas id="webgl-canvas" role="img" aria-label="Interactive 3D Earth globe" tabindex="0"></canvas>
+      <div class="sr-only" aria-live="polite" id="sr-instructions">
+        Interactive 3D Earth globe. When focused, use arrow keys to rotate, press R to reset view.
+      </div>
+
+      <!-- Graceful WebGL / asset failure fallback -->
+      <div id="webgl-fallback" role="alert" aria-label="3D rendering unavailable">
+        <div class="fallback-globe" aria-hidden="true"></div>
+        <p class="fallback-message" id="fallback-message">Hardware-accelerated 3D is unavailable in this environment.</p>
+      </div>
+    </div>
+
+    <!-- Fixed typography stage (accessible, NO aria-hidden) -->
+    <div id="brand-stage">
+      <div class="brand-wrapper">
+        <h1 class="brand-title" id="brand-title" aria-label="radar.">
+          <span class="brand-word"><span class="brand-char" style="--char-index: 0">r</span><span class="brand-char" style="--char-index: 1">a</span><span class="brand-char" style="--char-index: 2">d</span><span class="brand-char" style="--char-index: 3">a</span><span class="brand-char" style="--char-index: 4">r</span></span><span class="brand-dot" style="--char-index: 5">.</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- Vertical aerospace orbital descent rail -->
+    <aside id="scroll-telemetry-rail" class="scroll-telemetry-rail" aria-hidden="true">
+      <div class="rail-header">ORBIT</div>
+      <div class="rail-track">
+        <div id="rail-indicator" class="rail-fill"></div>
+      </div>
+      <div id="rail-phase-label" class="rail-val">00%</div>
+    </aside>
+
+    <!-- Natural document scroll track (~340vh for longer, smoother flight) -->
+    <div id="scroll-track" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="js/main.js?v=7.1"></script>
+</body>
+</html>

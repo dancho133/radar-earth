@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="36" height="36" rx="8" fill="#030604"/>
+  <circle cx="18" cy="18" r="14.5" stroke="#00ff88" stroke-width="1.1" stroke-opacity="0.35" stroke-dasharray="2 3"/>
+  <circle cx="18" cy="18" r="9.8" stroke="#00ff88" stroke-width="0.95" stroke-opacity="0.58"/>
+  <circle cx="18" cy="18" r="4.8" stroke="#00ff88" stroke-width="0.8" stroke-opacity="0.78"/>
+  <line x1="18" y1="3.5" x2="18" y2="7.5" stroke="#00ff88" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="18" y1="28.5" x2="18" y2="32.5" stroke="#00ff88" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="3.5" y1="18" x2="7.5" y2="18" stroke="#00ff88" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="28.5" y1="18" x2="32.5" y2="18" stroke="#00ff88" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M18 18 L30.5 10.8 A14.5 14.5 0 0 0 18 3.5 Z" fill="url(#radar-static-sweep)"/>
+  <line x1="18" y1="18" x2="30.5" y2="10.8" stroke="#00ff88" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="18" cy="18" r="2.1" fill="#00ff88"/>
+  <defs>
+    <linearGradient id="radar-static-sweep" x1="18" y1="18" x2="30.5" y2="10.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.06"/>
+      <stop offset="60%" stop-color="#00ff88" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#00ff88" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+</svg>
